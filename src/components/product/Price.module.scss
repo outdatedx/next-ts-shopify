@@ -1,0 +1,21 @@
+@use '../../styles/variables' as *;
+
+.price {
+    font-feature-settings: 'tnum' 1;
+}
+
+.priceRange {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+}
+
+.compareAt {
+    color: $color-text-muted;
+    text-decoration: line-through;
+    font-size: 0.9em;
+}
+
+.sale {
+    color: $color-accent;
+}

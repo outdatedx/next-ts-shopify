@@ -1,0 +1,68 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.main {
+    min-height: calc(100vh - var(--header-height));
+    padding: $space-12 0;
+}
+
+.container {
+    @include container;
+}
+
+.title {
+    @include heading-1;
+    margin-bottom: $space-12;
+    text-align: left;
+}
+
+.grid {
+    display: grid;
+    gap: $space-12 $space-4;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include md {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.card {
+    display: block;
+
+    &:hover {
+        .cardImage {
+            transform: scale(1.03);
+        }
+    }
+}
+
+.cardImageWrapper {
+    position: relative;
+    aspect-ratio: 3/4;
+    background-color: $color-surface;
+    overflow: hidden;
+    margin-bottom: $space-4;
+}
+
+.cardImage {
+    object-fit: cover;
+    transition: transform $duration-slow $ease-default;
+}
+
+.cardImagePlaceholder {
+    width: 100%;
+    height: 100%;
+    background-color: $color-surface-elevated;
+}
+
+.cardTitle {
+    @include heading-4;
+    font-weight: $font-weight-normal;
+}
+
+.empty {
+    padding: $space-12;
+    text-align: center;
+    color: $color-text-secondary;
+    background-color: $color-surface;
+}

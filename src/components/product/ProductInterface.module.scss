@@ -1,0 +1,12 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.interface {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+}
+
+.addToCart {
+    margin-top: $space-2;
+}

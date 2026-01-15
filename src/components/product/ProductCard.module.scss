@@ -1,0 +1,76 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+        .image {
+            transform: scale(1.02);
+        }
+
+        .title {
+            color: $color-accent;
+        }
+    }
+}
+
+.imageWrapper {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background-color: $color-surface;
+    border-radius: $radius-lg;
+    margin-bottom: $space-4;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform $duration-slow $ease-default;
+}
+
+.placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: $color-surface-elevated;
+}
+
+.soldOut,
+.saleBadge {
+    position: absolute;
+    top: $space-3;
+    left: $space-3;
+    padding: $space-1 $space-3;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wider;
+    border-radius: $radius-sm;
+}
+
+.soldOut {
+    background-color: $color-bg;
+    color: $color-text-muted;
+}
+
+.saleBadge {
+    background-color: $color-accent;
+    color: $color-text-inverse;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+}
+
+.title {
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-snug;
+    transition: color $duration-fast $ease-default;
+
+    @include line-clamp(2);
+}

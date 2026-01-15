@@ -1,0 +1,112 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.main {
+    min-height: 100vh;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Hero
+// ─────────────────────────────────────────────────────────────────────────────
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    text-align: center;
+    padding: $space-8;
+}
+
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+}
+
+.heroTitle {
+    @include heading-1;
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-bottom: $space-4;
+    letter-spacing: -0.04em;
+}
+
+.heroSubtitle {
+    font-size: $font-size-xl;
+    color: $color-text-secondary;
+    margin-bottom: $space-8;
+    font-weight: $font-weight-normal;
+}
+
+.heroButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 $space-8;
+    font-size: $font-size-lg;
+    color: $color-text;
+    border: 1px solid $color-border;
+    border-radius: $radius-full;
+    transition: all $duration-default $ease-default;
+    background-color: transparent;
+
+    &:hover {
+        border-color: $color-text;
+        background-color: $color-text;
+        color: $color-text-inverse;
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Products
+// ─────────────────────────────────────────────────────────────────────────────
+
+.products {
+    padding: $space-16 0 $space-24;
+}
+
+.container {
+    @include container;
+}
+
+.sectionTitle {
+    @include heading-4;
+    margin-bottom: $space-8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+}
+
+.productGrid {
+    display: grid;
+    gap: $space-8 $space-4;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include md {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Empty State
+// ─────────────────────────────────────────────────────────────────────────────
+
+.empty {
+    text-align: center;
+    padding: $space-16;
+    color: $color-text-secondary;
+}
+
+.emptyCode {
+    display: inline-block;
+    margin-top: $space-4;
+    padding: $space-2 $space-4;
+    background-color: $color-surface;
+    border-radius: $radius-md;
+    font-family: $font-mono;
+    font-size: $font-size-sm;
+    color: $color-text;
+    border: 1px solid $color-border;
+}

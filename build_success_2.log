@@ -1,0 +1,64 @@
+$ next build
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/diyuksh/yarn.lock as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/bun.lock
+
+▲ Next.js 16.1.1 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.6s
+  Running TypeScript ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/11) ...
+  Generating static pages using 11 workers (2/11) 
+  Generating static pages using 11 workers (5/11) 
+Shopify GraphQL Errors: [
+  {
+    message: 'Fragment name "ImageFragment" must be unique',
+    locations: [ [Object], [Object] ],
+    path: [],
+    extensions: { code: 'fragmentNotUnique', fragmentName: 'ImageFragment' }
+  },
+  {
+    message: 'Fragment name "MoneyFragment" must be unique',
+    locations: [ [Object], [Object] ],
+    path: [],
+    extensions: { code: 'fragmentNotUnique', fragmentName: 'MoneyFragment' }
+  }
+]
+Shopify fetch error: Error: Fragment name "ImageFragment" must be unique
+    at c (.next/server/chunks/ssr/Developer_TEMPLATES_nextjs-shopify_ed93917f._.js:1:1688)
+    at async p (.next/server/chunks/ssr/Developer_TEMPLATES_nextjs-shopify_ed93917f._.js:209:237)
+    at async j (.next/server/chunks/ssr/[root-of-the-server]__64c338d0._.js:1:7573)
+[Shopify] getAllProducts error: Error: Fragment name "ImageFragment" must be unique
+    at c (.next/server/chunks/ssr/Developer_TEMPLATES_nextjs-shopify_ed93917f._.js:1:1688)
+    at async p (.next/server/chunks/ssr/Developer_TEMPLATES_nextjs-shopify_ed93917f._.js:209:237)
+    at async j (.next/server/chunks/ssr/[root-of-the-server]__64c338d0._.js:1:7573)
+  Generating static pages using 11 workers (8/11) 
+✓ Generating static pages using 11 workers (11/11) in 422.5ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /[handle]
+├ ○ /collections
+├ ƒ /collections/[handle]
+├ ○ /contact
+├ ● /policies/[handle]
+│ ├ /policies/privacy-policy
+│ ├ /policies/terms-of-service
+│ ├ /policies/shipping-policy
+│ └ /policies/refund-policy
+├ ƒ /products/[handle]
+└ ○ /search
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

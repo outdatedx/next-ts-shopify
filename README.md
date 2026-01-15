@@ -1,36 +1,146 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SARGA — Next.js Shopify Template
+
+A production-ready Next.js 15 template for building custom Shopify storefronts with exceptional developer experience.
+
+## Features
+
+- **Next.js 15** with App Router and React Server Components
+- **TypeScript** in strict mode with `~/*` path aliases
+- **SCSS Modules** with design tokens, mixins, and utilities
+- **Bun** as package manager for fast installs
+- **Biome** for linting and formatting
+- **Shopify Integration** via `@bsmnt/storefront-hooks`
+- **CMS Ready** — Pluggable architecture for Prismic, Sanity, or custom
+- **SEO Optimized** — Metadata, JSON-LD, Open Graph, Twitter cards
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone and Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+git clone <your-repo>
+cd nextjs-shopify
+bun install
+```
+
+### 2. Configure Environment
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` with your Shopify credentials:
+
+```env
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+SHOPIFY_STOREFRONT_ACCESS_TOKEN=your-storefront-token
+```
+
+### 3. Run Development Server
+
+```bash
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx          # Root layout with providers
+│   ├── page.tsx            # Homepage
+│   ├── metadata.ts         # Default SEO metadata
+│   └── app-hooks.tsx       # Client-side hooks
+├── components/
+│   ├── cart/               # Cart components
+│   ├── layout/             # Header, Footer, SiteShell
+│   └── product/            # Product components
+├── context/
+│   └── use-app-store.ts    # Zustand global store
+├── lib/
+│   ├── cms/                # CMS adapters (Prismic, Sanity)
+│   ├── shopify/            # Shopify client, queries, types
+│   ├── constants.ts        # Site configuration
+│   ├── ga.tsx              # Google Analytics
+│   └── json-ld.tsx         # Structured data
+├── storefront/
+│   └── hooks.ts            # @bsmnt/storefront-hooks setup
+└── styles/
+    ├── _variables.scss     # Design tokens
+    ├── _mixins.scss        # SCSS mixins
+    ├── _utilities.scss     # Utility classes
+    └── globals.scss        # Global styles
+```
 
-## Learn More
+## Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Description |
+|---------|-------------|
+| `bun dev` | Start development server with Turbopack |
+| `bun build` | Build for production |
+| `bun start` | Start production server |
+| `bun lint` | Run Biome linter |
+| `bun lint:fix` | Fix linting issues |
+| `bun format` | Format code with Biome |
+| `bun typecheck` | Run TypeScript type checking |
+| `bun sdk-gen` | Generate Shopify SDK types |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Styling
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This template uses SCSS Modules with a design system. Import variables and mixins in your component styles:
 
-## Deploy on Vercel
+```scss
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+.myComponent {
+  @include container;
+  padding: $space-6;
+  color: $color-text;
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Shopify Integration
+
+The template uses `@bsmnt/storefront-hooks` for cart management:
+
+```tsx
+import { useCartQuery, useAddLineItemsToCartMutation } from '~/storefront/hooks'
+
+function MyComponent() {
+  const { data: cart } = useCartQuery()
+  const addToCart = useAddLineItemsToCartMutation()
+  
+  // ...
+}
+```
+
+## CMS Integration
+
+Set `CMS_PROVIDER` in your environment to enable a CMS:
+
+```env
+CMS_PROVIDER=prismic  # or 'sanity' or 'none'
+```
+
+Then implement the adapter in `src/lib/cms/`.
+
+## SEO
+
+Default metadata is defined in `src/app/metadata.ts`. Use the helper for page-specific metadata:
+
+```tsx
+import { generatePageMetadata } from '~/app/metadata'
+
+export const metadata = generatePageMetadata({
+  title: 'My Page',
+  description: 'Page description',
+})
+```
+
+## License
+
+MIT

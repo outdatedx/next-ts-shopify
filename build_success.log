@@ -1,0 +1,110 @@
+$ next build
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /Users/diyuksh/yarn.lock as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/bun.lock
+
+▲ Next.js 16.1.1 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 3 errors:
+./Developer/TEMPLATES/nextjs-shopify/src/app/collections/[handle]/page.module.scss
+Error evaluating Node.js code
+Error: Undefined variable.
+   ╷
+30 │     gap: $space-y-8 $space-x-4;
+   │          ^^^^^^^^^^
+   ╵
+  src/app/collections/[handle]/page.module.scss 30:10  root stylesheet
+Caused by: Error: Undefined variable.
+   ╷
+30 │     gap: $space-y-8 $space-x-4;
+   │          ^^^^^^^^^^
+   ╵
+  src/app/collections/[handle]/page.module.scss 30:10  root stylesheet
+    [at Object.wrapException (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:2337:47)]
+    [at /Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90581:23]
+    [at _wrapJsFunctionForAsync_closure.$protected (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:5005:15)]
+    [at _wrapJsFunctionForAsync_closure.call$2 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:38505:12)]
+    [at Object._asyncStartSync (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:4969:20)]
+    [at _EvaluateVisitor2.visitVariableExpression$body$_EvaluateVisitor0 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90587:16)]
+    [at _EvaluateVisitor2.visitVariableExpression$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90561:19)]
+    [at VariableExpression0.accept$1$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:128275:22)]
+    [at VariableExpression0.accept$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:128278:19)]
+    [at _EvaluateVisitor_visitListExpression_closure2.call$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:96237:25)]
+
+Import trace:
+  Server Component:
+    ./Developer/TEMPLATES/nextjs-shopify/src/app/collections/[handle]/page.module.scss
+    ./Developer/TEMPLATES/nextjs-shopify/src/app/collections/[handle]/page.tsx
+
+
+./Developer/TEMPLATES/nextjs-shopify/src/app/collections/page.module.scss
+Error evaluating Node.js code
+Error: Undefined variable.
+   ╷
+21 │     gap: $space-y-12 $space-x-4;
+   │          ^^^^^^^^^^^
+   ╵
+  src/app/collections/page.module.scss 21:10  root stylesheet
+Caused by: Error: Undefined variable.
+   ╷
+21 │     gap: $space-y-12 $space-x-4;
+   │          ^^^^^^^^^^^
+   ╵
+  src/app/collections/page.module.scss 21:10  root stylesheet
+    [at Object.wrapException (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:2337:47)]
+    [at /Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90581:23]
+    [at _wrapJsFunctionForAsync_closure.$protected (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:5005:15)]
+    [at _wrapJsFunctionForAsync_closure.call$2 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:38505:12)]
+    [at Object._asyncStartSync (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:4969:20)]
+    [at _EvaluateVisitor2.visitVariableExpression$body$_EvaluateVisitor0 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90587:16)]
+    [at _EvaluateVisitor2.visitVariableExpression$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90561:19)]
+    [at VariableExpression0.accept$1$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:128275:22)]
+    [at VariableExpression0.accept$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:128278:19)]
+    [at _EvaluateVisitor_visitListExpression_closure2.call$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:96237:25)]
+
+Import trace:
+  Server Component:
+    ./Developer/TEMPLATES/nextjs-shopify/src/app/collections/page.module.scss
+    ./Developer/TEMPLATES/nextjs-shopify/src/app/collections/page.tsx
+
+
+./Developer/TEMPLATES/nextjs-shopify/src/app/page.module.scss
+Error evaluating Node.js code
+Error: Undefined variable.
+   ╷
+84 │     gap: $space-y-8 $space-x-4;
+   │          ^^^^^^^^^^
+   ╵
+  src/app/page.module.scss 84:10  root stylesheet
+Caused by: Error: Undefined variable.
+   ╷
+84 │     gap: $space-y-8 $space-x-4;
+   │          ^^^^^^^^^^
+   ╵
+  src/app/page.module.scss 84:10  root stylesheet
+    [at Object.wrapException (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:2337:47)]
+    [at /Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90581:23]
+    [at _wrapJsFunctionForAsync_closure.$protected (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:5005:15)]
+    [at _wrapJsFunctionForAsync_closure.call$2 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:38505:12)]
+    [at Object._asyncStartSync (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:4969:20)]
+    [at _EvaluateVisitor2.visitVariableExpression$body$_EvaluateVisitor0 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90587:16)]
+    [at _EvaluateVisitor2.visitVariableExpression$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:90561:19)]
+    [at VariableExpression0.accept$1$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:128275:22)]
+    [at VariableExpression0.accept$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:128278:19)]
+    [at _EvaluateVisitor_visitListExpression_closure2.call$1 (/Users/diyuksh/Developer/TEMPLATES/nextjs-shopify/node_modules/sass/sass.dart.js:96237:25)]
+
+Import trace:
+  Server Component:
+    ./Developer/TEMPLATES/nextjs-shopify/src/app/page.module.scss
+    ./Developer/TEMPLATES/nextjs-shopify/src/app/page.tsx
+
+
+    at ignore-listed frames
+error: script "build" exited with code 1

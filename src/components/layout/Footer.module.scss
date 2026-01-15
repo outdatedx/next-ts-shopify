@@ -1,0 +1,76 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+    padding: $space-16 0 $space-8;
+    border-top: 1px solid $color-border;
+    margin-top: auto;
+}
+
+.container {
+    @include container;
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+    margin-bottom: $space-16;
+
+    @include md {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: $space-16;
+    }
+}
+
+.brand {
+    @include md {
+        margin-right: auto;
+    }
+}
+
+.logo {
+    @include heading-4;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    a {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        transition: color $duration-fast $ease-default;
+
+        &:hover {
+            color: $color-text;
+        }
+    }
+}
+
+.bottom {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: $space-4;
+
+    @include md {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.copyright {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+}

@@ -1,0 +1,29 @@
+@use '../../styles/variables' as *;
+
+.button {
+    width: 100%;
+    padding: $space-4 $space-6;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: $letter-spacing-wider;
+    color: $color-text-inverse;
+    background-color: $color-text;
+    border: none;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: all $duration-fast $ease-default;
+
+    &:hover:not(:disabled) {
+        background-color: $color-accent;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &.success {
+        background-color: $color-success;
+    }
+}

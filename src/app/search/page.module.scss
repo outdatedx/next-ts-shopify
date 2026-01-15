@@ -1,0 +1,199 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.main {
+    min-height: calc(100vh - var(--header-height));
+    padding: $space-12 0;
+}
+
+.container {
+    @include container;
+}
+
+.title {
+    @include heading-2;
+    margin-bottom: $space-8;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Form
+// ─────────────────────────────────────────────────────────────────────────────
+
+.form {
+    display: flex;
+    gap: $space-3;
+    margin-bottom: $space-12;
+}
+
+.input {
+    flex: 1;
+    padding: $space-4 $space-5;
+    font-size: $font-size-base;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    transition: border-color $duration-fast $ease-default;
+
+    &:focus {
+        outline: none;
+        border-color: $color-accent;
+    }
+
+    &::placeholder {
+        color: $color-text-muted;
+    }
+}
+
+.button {
+    padding: $space-4 $space-8;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-inverse;
+    background-color: $color-accent;
+    border: none;
+    border-radius: $radius-lg;
+    cursor: pointer;
+    transition: background-color $duration-fast $ease-default;
+
+    &:hover:not(:disabled) {
+        background-color: $color-accent-hover;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.inputSkeleton,
+.buttonSkeleton {
+    background-color: $color-surface;
+    border-radius: $radius-lg;
+    animation: pulse 1.5s infinite;
+}
+
+.inputSkeleton {
+    flex: 1;
+    height: 52px;
+}
+
+.buttonSkeleton {
+    width: 120px;
+    height: 52px;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Results
+// ─────────────────────────────────────────────────────────────────────────────
+
+.empty {
+    text-align: center;
+    padding: $space-16 0;
+    color: $color-text-muted;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+}
+
+.resultsCount {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+}
+
+.resultsCountSkeleton {
+    width: 200px;
+    height: 20px;
+    background-color: $color-surface;
+    border-radius: $radius-sm;
+    animation: pulse 1.5s infinite;
+}
+
+.grid {
+    display: grid;
+    gap: $space-6;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include md {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include lg {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.card {
+    display: block;
+
+    &:hover {
+        .cardImage {
+            transform: scale(1.02);
+        }
+
+        .cardTitle {
+            color: $color-accent;
+        }
+    }
+}
+
+.cardImage {
+    aspect-ratio: 1;
+    background-color: $color-surface;
+    border-radius: $radius-lg;
+    margin-bottom: $space-4;
+    transition: transform $duration-slow $ease-default;
+}
+
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+}
+
+.cardTitle {
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    transition: color $duration-fast $ease-default;
+    @include line-clamp(2);
+}
+
+.cardPrice {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    font-feature-settings: 'tnum' 1;
+}
+
+.cardSkeleton {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+}
+
+.cardImageSkeleton {
+    aspect-ratio: 1;
+    background-color: $color-surface;
+    border-radius: $radius-lg;
+    animation: pulse 1.5s infinite;
+}
+
+.cardContentSkeleton {
+    height: 48px;
+    background-color: $color-surface;
+    border-radius: $radius-md;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}

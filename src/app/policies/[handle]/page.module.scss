@@ -1,0 +1,53 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.main {
+    min-height: calc(100vh - var(--header-height));
+    padding: $space-12 0;
+}
+
+.container {
+    @include container;
+    max-width: 800px; // Reading width
+}
+
+.title {
+    @include heading-1;
+    margin-bottom: $space-8;
+}
+
+.content {
+    @include body-lg;
+    color: $color-text-secondary;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: $color-text;
+        margin: $space-8 0 $space-4;
+        @include heading-4;
+    }
+
+    p {
+        margin-bottom: $space-4;
+        line-height: $line-height-relaxed;
+    }
+
+    ul,
+    ol {
+        margin-bottom: $space-4;
+        padding-left: $space-6;
+        list-style: disc;
+    }
+
+    a {
+        text-decoration: underline;
+
+        &:hover {
+            color: $color-accent;
+        }
+    }
+}
